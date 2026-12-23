@@ -1,0 +1,117 @@
+<style>
+  .search-btn {
+    background-color: #fe424d;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    border-radius: 25px;
+    padding: 0 1rem;
+  }
+  .search-btn:hover {
+    background-color: #e03742;
+    color: #fff;
+  }
+  .search-btn i {
+    margin-right: 0.5rem;
+  }
+  .search-imp {
+    border-radius: 25px;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.95rem;
+  }
+  .user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    width: fit-content;
+    background-color: #f7f7f7;
+    border: 1px solid #e0e0e0;
+    border-radius: 25px;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.9rem;
+    color: #222;
+    white-space: nowrap;
+    margin: 0 0.5rem;
+  }
+  .user-pill i {
+    color: #fe424d;
+    font-size: 1.05rem;
+  }
+
+  /* Clean mobile dropdown menu */
+  @media (max-width: 767.98px) {
+    .navbar-collapse {
+      background-color: #ffffff;
+      padding: 0.75rem 0.25rem 0.5rem;
+      border-top: 1px solid #ebebeb;
+      margin-top: 0.5rem;
+    }
+    .navbar-nav form {
+      margin: 0.5rem 0;
+    }
+    .user-pill {
+      margin: 0.4rem 0;
+    }
+  }
+</style>
+
+<nav class="navbar navbar-expand-md bg-white border-bottom sticky-top" style="z-index: 1030;">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/listings">
+      <i class="fa-regular fa-compass"></i>
+    </a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNavAltMarkup"
+      aria-controls="navbarNavAltMarkup"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a class="nav-link" href="/listings">Explore</a>
+      </div>
+
+      <!-- Search option -->
+      <div class="navbar-nav ms-auto">
+        <form class="d-flex" role="search" action="/listings" method="GET">
+          <input
+            class="form-control me-2 search-imp"
+            type="search"
+            name="search"
+            placeholder="Search destinations"
+            value="<%= typeof search !== 'undefined' ? search : '' %>"
+          />
+          <button class="btn search-btn" type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Search
+          </button>
+        </form>
+      </div>
+
+      <!-- Login / Logout & Username -->
+      <div class="navbar-nav ms-auto align-items-md-center">
+        <a class="nav-link" href="/listings/new">Add New Listing</a>
+
+        <% if (!curruser) { %>
+          <a class="nav-link" href="/signup"><b>Sign up</b></a>
+          <a class="nav-link" href="/login"><b>Log in</b></a>
+        <% } %>
+
+        <% if (curruser) { %>
+          <span class="user-pill">
+            <i class="fa-solid fa-circle-user"></i>
+            <b><%= curruser.username %></b>
+          </span>
+          <a class="nav-link" href="/logout"><b>Log out</b></a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>
